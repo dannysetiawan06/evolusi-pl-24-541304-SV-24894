@@ -1,0 +1,12 @@
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+node_modules
+frontend/node_modules
+frontend/dist
+vendor
+storage/logs/*.log
+.phpunit.result.cache
+.DS_Store
