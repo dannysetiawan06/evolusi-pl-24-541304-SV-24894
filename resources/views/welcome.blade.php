@@ -56,6 +56,28 @@
             border-radius: 999px;
             margin-bottom: 0.75rem;
         }
+        footer {
+            text-align: center;
+            color: #64748b;
+            font-size: 0.875rem;
+            padding: 1.5rem 1rem 2.5rem;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 2rem;
+        }
+        .meta-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.75rem;
+        }
+        .meta-table td {
+            padding: 0.5rem 0.25rem;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .meta-table td:first-child {
+            font-weight: 600;
+            width: 180px;
+            color: #334155;
+        }
     </style>
 </head>
 <body>
@@ -86,6 +108,18 @@
                 </div>
             </div>
         </section>
+        <section class="card">
+            <h2>Informasi Praktikum</h2>
+            <table class="meta-table">
+                <tr><td>Mahasiswa</td><td>Danny Setiawan</td></tr>
+                <tr><td>NIM</td><td>24/541304/SV/24894</td></tr>
+                <tr><td>Kelas</td><td>AA</td></tr>
+                <tr><td>Mata Kuliah</td><td>Konstruksi dan Evolusi Perangkat Lunak (KEPL 2026)</td></tr>
+            </table>
+        </section>
     </main>
+    <footer>
+        &copy; 2026 LabInventory &mdash; Danny Setiawan (24/541304/SV/24894) &bull; D-IV TRPL Sekolah Vokasi UGM
+    </footer>
 </body>
 </html>
