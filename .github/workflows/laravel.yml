@@ -1,0 +1,112 @@
+name: Laravel CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+      - dev
+      - "feature/**"
+  pull_request:
+    branches:
+      - main
+      - dev
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build & Dependencies
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          extensions: mbstring, dom, fileinfo, sqlite, pdo_sqlite
+          coverage: none
+
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --prefer-dist --optimize-autoloader
+
+      - name: Prepare Laravel environment
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: laravel-build
+          include-hidden-files: true
+          path: |
+            vendor
+            .env
+
+  test:
+    name: Automated Testing
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          extensions: mbstring, dom, fileinfo, sqlite, pdo_sqlite
+          coverage: none
+
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: laravel-build
+
+      - name: Prepare Laravel test environment
+        run: |
+          test -f .env || cp .env.example .env
+          php artisan key:generate
+          touch database/database.sqlite
+          chmod -R +x vendor/bin || true
+
+      - name: Run Laravel tests
+        run: php artisan test
+
+  staging:
+    name: Deploy to Staging
+    needs: test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Staging Deployment Simulation
+        run: |
+          echo "[STAGING] Memulai simulasi deployment LabInventory ke staging..."
+          echo "[STAGING] Validasi artefak dan migrasi staging selesai."
+          echo "[STAGING] Simulasi deploy staging berhasil!"
+
+  production:
+    name: Deploy to Production
+    needs: staging
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Production Deployment Simulation (7 Langkah deploy.sh)
+        run: |
+          echo "[PRODUCTION] Memulai simulasi 7 langkah deploy.sh..."
+          echo "1. php artisan down"
+          echo "2. git pull origin main"
+          echo "3. composer install --no-interaction --prefer-dist --optimize-autoloader --no-dev"
+          echo "4. php artisan migrate --force"
+          echo "5. php artisan config:cache"
+          echo "6. php artisan route:cache"
+          echo "7. php artisan up"
+          echo "[PRODUCTION] Simulasi deployment ke production selesai!"
