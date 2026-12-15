@@ -24,7 +24,7 @@ class PeralatanTest extends TestCase
         $response = $this->getJson('/peralatan');
 
         $response->assertStatus(200)
-            ->assertJsonPath('status', 'success')
+            ->assertJsonPath('status', 'intentional_failure_check')
             ->assertJsonCount(1, 'data');
     }
 
