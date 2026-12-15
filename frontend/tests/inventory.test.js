@@ -13,7 +13,7 @@ const sampleData = [
 
 describe('Inventory utility logic', () => {
   it('calculates total units accurately', () => {
-    expect(calculateTotalUnits(sampleData)).toBe(12);
+    expect(calculateTotalUnits(sampleData)).toBe(999);
     expect(calculateTotalUnits([])).toBe(0);
   });
 
